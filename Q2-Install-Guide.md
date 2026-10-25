@@ -46,8 +46,10 @@ Default password: `makerbase`
 Then run the installer:
 
 ```bash
-bash <(curl -fsSL https://raw.githubusercontent.com/Camden-Winder/Qidi-Q2-superuser/main/Q2/aio_menu.sh)
+bash <(curl -fsSL https://raw.githubusercontent.com/wildecoupe/Qidi-Q2-superuser/main/Q2/aio_menu.sh)
 ```
+
+> This fork includes a fix for BunnyBox installs failing on Qidi Q2 images running Debian 11 (bullseye): live apt mirrors have started serving a stale package index for EOL releases, which otherwise makes `apt-get install` 404 before BunnyBox ever gets a chance to run. See [PR #89](https://github.com/Camden-Winder/Qidi-Q2-superuser/pull/89) upstream — once merged there, the original URL will work too.
 
 Do not run as root (`sudo bash ...`). The script elevates with `sudo` only where needed and enforces this.
 
